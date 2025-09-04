@@ -38,3 +38,37 @@ Simpan conversation.json (content di bawah).
 Simpan index.html, styles.css, app.js (kode contoh di bawah).
 
 Jalankan python -m http.server 8000 lalu buka http://localhost:8000.
+Copy folder chat-demo ke C:\xampp\htdocs\chat-demo.
+
+Pastikan file: index.html, conversation.json, styles.css (atau single index.html bila sudah digabung).
+
+Jalankan Apache via XAMPP Control Panel.
+
+Buka browser ke: http://localhost/chat-demo
+Jika menggunakan Python (opsional):
+
+cd path\to\chat-demo
+py -m http.server 8000
+# buka http://localhost:8000
+
+
+Jika ada backend Node (opsional):
+
+npm install
+npm start
+# buka http://localhost:3000
+
+
+4. Daftar File (lampiran)
+
+index.html — UI chat (HTML + CSS + JS) — main file.
+
+conversation.json — dummy JSON (extended to include image/video/pdf).
+
+styles.css — styling (jika tidak inlined).
+
+server.js — (opsional) Node.js server untuk upload + socket (jika disertakan).
+
+README.md — instruksi singkat & cara deploy.
+
+screenshot-desktop.png, screenshot-mobile.png — tampilan UI untuk evaluasi.
