@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-window {
+      width: 100%;
+      max-width: 600px;
+      height: 90vh;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .chat-header {
+      background: #075e54;
+      color: #fff;
+      padding: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #e5ddd5;
+    }
+    .chat-item {
+      display: flex;
+      gap: 10px;
+      max-width: 75%;
+    }
+    .chat-item.self {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .chat-item img.avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+    .message {
+      padding: 10px 15px;
+      border-radius: 18px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      word-wrap: break-word;
+      background: #fff;
+    }
+    .chat-item.self .message {
+      background: #dcf8c6;
+    }
+    .message img {
+      max-width: 200px;
+      border-radius: 10px;
+      margin-top: 5px;
+      display: block;
+    }
+    .message video {
+      max-width: 250px;
+      border-radius: 10px;
+      margin-top: 5px;
+      display: block;
+    }
+    .message a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .chat-input {
+      border-top: 1px solid #ddd;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      background: #fff;
+    }
+    .chat-input input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+    .chat-input button {
+      background: #075e54;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .chat-input input[type="file"] {
+      display: none;
+    }
+    .file-label {
+      background: #25d366;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-window">
+    <div class="chat-header" id="chatHeader">Chat Room</div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <label for="fileInput" class="file-label">📎</label>
+      <input type="file" id="fileInput" accept="image/*,video/*,application/pdf"/>
+      <input type="text" id="messageInput" placeholder="Type a message..."/>
+      <button onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <script>
+    // JSON Dummy
+    const data = {
+      "results": [
+        {
+          "room": {
+            "name": "Product A",
+            "id": 12456,
+            "image_url": "https://picsum.photos/id/237/200/300",
+            "participant": [
+              { "id": "admin@mail.com", "name": "Admin", "role": 0 },
+              { "id": "agent@mail.com", "name": "Agent A", "role": 1 },
+              { "id": "customer@mail.com", "name": "King Customer", "role": 2 }
+            ]
+          },
+          "comments": [
+            { "id": 885512, "type": "text", "message": "Selamat malam", "sender": "customer@mail.com" },
+            { "id": 885513, "type": "text", "message": "Malam", "sender": "agent@mail.com" },
+            { "id": 885514, "type": "text", "message": "Ada yang bisa saya bantu?", "sender": "agent@mail.com" },
+            { "id": 885515, "type": "text", "message": "Saya ingin mengirimkan bukti pembayaran, karena diaplikasi selalu gagal", "sender": "customer@mail.com" },
+            { "id": 885516, "type": "text", "message": "Baik, silahkan kirimkan lampiran bukti pembayarannya", "sender": "agent@mail.com" }
+          ]
+        }
+      ]
+    };
+
+    const currentUser = "agent@mail.com"; // user yg login
+
+    function renderMessages() {
+      const chatBox = document.getElementById("chatMessages");
+      chatBox.innerHTML = "";
+
+      const room = data.results[0].room;
+      document.getElementById("chatHeader").textContent = room.name + " (Room)";
+
+      const messages = data.results[0].comments;
+
+      messages.forEach(msg => {
+        const item = document.createElement("div");
+        item.classList.add("chat-item");
+        item.classList.add(msg.sender === currentUser ? "self" : "other");
+
+        // avatar
+        const avatar = document.createElement("img");
+        avatar.src = "https://i.pravatar.cc/36?u=" + msg.sender;
+        avatar.classList.add("avatar");
+
+        const bubble = document.createElement("div");
+        bubble.classList.add("message");
+
+        if (msg.type === "text") {
+          bubble.textContent = msg.message;
+        } else if (msg.type === "image") {
+          const img = document.createElement("img");
+          img.src = msg.message;
+          bubble.appendChild(img);
+        } else if (msg.type === "video") {
+          const video = document.createElement("video");
+          video.src = msg.message;
+          video.controls = true;
+          bubble.appendChild(video);
+        } else if (msg.type === "pdf") {
+          const link = document.createElement("a");
+          link.href = msg.message;
+          link.target = "_blank";
+          link.textContent = "📄 Lihat PDF";
+          bubble.appendChild(link);
+        }
+
+        item.appendChild(avatar);
+        item.appendChild(bubble);
+        chatBox.appendChild(item);
+      });
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("messageInput");
+      if (input.value.trim() !== "") {
+        data.results[0].comments.push({
+          id: Date.now(),
+          type: "text",
+          message: input.value,
+          sender: currentUser
+        });
+        input.value = "";
+        renderMessages();
+      }
+    }
+
+    document.getElementById("fileInput").addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        let type = "";
+        if (file.type.startsWith("image/")) {
+          type = "image";
+        } else if (file.type.startsWith("video/")) {
+          type = "video";
+        } else if (file.type === "application/pdf") {
+          type = "pdf";
+        }
+
+        const fileURL = URL.createObjectURL(file);
+
+        data.results[0].comments.push({
+          id: Date.now(),
+          type: type,
+          message: fileURL,
+          sender: currentUser
+        });
+
+        renderMessages();
+        event.target.value = ""; // reset supaya bisa upload file sama lagi
+      }
+    });
+
+    renderMessages();
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "chat_id": "chat_12345",
+  "chat_type": "group",
+  "title": "Tim Project Alpha",
+  "members": [
+    {"id":"u1","name":"Aldo","avatar":"https://i.pravatar.cc/150?img=5"},
+    {"id":"u2","name":"Budi","avatar":"https://i.pravatar.cc/150?img=6"},
+    {"id":"u3","name":"Cici","avatar":"https://i.pravatar.cc/150?img=7"}
+  ],
+  "messages": [
+    {
+      "id":"m1",
+      "sender":{"id":"u1","name":"Aldo"},
+      "type":"text",
+      "content":"Halo tim, meeting jam 10 ya!",
+      "created_at":"2025-09-04T06:10:00Z"
+    },
+    {
+      "id":"m2",
+      "sender":{"id":"u2","name":"Budi"},
+      "type":"image",
+      "content":"Check foto hasil desain.",
+      "attachments":[
+        {
+          "url":"https://via.placeholder.com/800x450.png?text=Desain+Mockup",
+          "mime_type":"image/png",
+          "filename":"mockup.png",
+          "size":34567
+        }
+      ],
+      "created_at":"2025-09-04T06:12:00Z"
+    },
+    {
+      "id":"m3",
+      "sender":{"id":"u3","name":"Cici"},
+      "type":"video",
+      "content":"Lihat video demo singkat",
+      "attachments":[
+        {
+          "url":"https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+          "mime_type":"video/mp4",
+          "filename":"demo.mp4",
+          "size":1234567
+        }
+      ],
+      "created_at":"2025-09-04T06:15:00Z"
+    },
+    {
+      "id":"m4",
+      "sender":{"id":"u1","name":"Aldo"},
+      "type":"pdf",
+      "content":"Dokumen requirement terlampir.",
+      "attachments":[
+        {
+          "url":"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+          "mime_type":"application/pdf",
+          "filename":"requirement.pdf",
+          "size":234567
+        }
+      ],
+      "created_at":"2025-09-04T06:20:00Z"
+    },
+    {
+      "id":"m5",
+      "sender":{"id":"u2","name":"Budi"},
+      "type":"text",
+      "content":"Oke, saya hadir.",
+      "created_at":"2025-09-04T06:21:00Z"
+    }
+  ]
+}
